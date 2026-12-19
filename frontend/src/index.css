@@ -2,10 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-slate-50 text-slate-900 antialiased; }
-.dark body { @apply bg-navy text-slate-100; }
-.card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-panel; }
-.btn { @apply inline-flex items-center gap-2 rounded-xl bg-electric px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50; }
-.btn-ghost { @apply inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold transition hover:bg-slate-100 dark:border-white/15 dark:hover:bg-white/10; }
-.input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-electric dark:border-white/15 dark:bg-white/5; }
-.chip { @apply inline-flex rounded-full bg-electric/10 px-2.5 py-1 text-xs font-medium text-electric; }
+body { @apply bg-paper text-ink antialiased; font-feature-settings: "ss01"; }
+.dark body { @apply bg-navy text-[#EDE6D6]; }
+::selection { background: #0E5A4C; color: #FAF6EE; }
+
+h1, h2 { font-family: Fraunces, Georgia, serif; letter-spacing: -0.01em; }
+
+.card { @apply border border-ink/15 bg-white/60 p-5 dark:border-white/15 dark:bg-panel; border-radius: 4px; }
+.btn { @apply inline-flex items-center gap-2 bg-pine px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-pinedark disabled:opacity-50; border-radius: 999px; }
+.btn-ghost { @apply inline-flex items-center gap-2 border border-ink/25 px-4 py-2 text-sm font-semibold transition hover:border-ink hover:bg-cream dark:border-white/25 dark:hover:bg-white/10; border-radius: 999px; }
+.input { @apply w-full border border-ink/25 bg-white/70 px-3 py-2.5 text-sm outline-none focus:border-pine dark:border-white/20 dark:bg-white/5; border-radius: 4px; }
+.chip { @apply inline-flex border border-pine/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-pine dark:text-[#7FC8B4]; border-radius: 999px; }
+.eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.22em] text-pine dark:text-[#7FC8B4]; }
+.rule { @apply border-t border-ink/15 dark:border-white/15; }

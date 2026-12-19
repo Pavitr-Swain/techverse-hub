@@ -26,8 +26,8 @@ function useUser() {
 
 export default function App() {
   const { user, save } = useUser();
-  const [dark, setDark] = useState(true);
-  useEffect(() => { document.documentElement.classList.toggle("dark", dark); }, [dark]);
+  const [dark, setDark] = useState(() => localStorage.getItem("tvh_theme") === "dark");
+  useEffect(() => { document.documentElement.classList.toggle("dark", dark); localStorage.setItem("tvh_theme", dark ? "dark" : "light"); }, [dark]);
   const nav = [
     ["/", "Home", Home], ["/roadmaps", "Roadmaps", GraduationCap],
     ["/ai-tools", "AI Tools", Sparkles], ["/jobs", "Jobs", Briefcase],
@@ -36,16 +36,16 @@ export default function App() {
   ] as const;
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-white/10 dark:bg-navy/90">
+      <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper/95 dark:border-white/10 dark:bg-navy/95">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2 font-extrabold">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-electric text-white"><Rocket size={18} /></span>
-            TechVerse Hub
+          <Link to="/" className="flex items-baseline gap-2">
+            <span className="font-serif text-[22px] font-semibold tracking-tight">TechVerse<span className="text-pine dark:text-[#7FC8B4]"> Hub</span></span>
+            <span className="hidden text-[10px] font-bold uppercase tracking-[0.2em] opacity-50 xl:inline">Est. India</span>
           </Link>
           <nav className="ml-2 hidden flex-1 gap-1 lg:flex">
             {nav.map(([to, label, Icon]) => (
               <NavLink key={to} to={to} className={({ isActive }) =>
-                `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${isActive ? "bg-electric/10 text-electric" : "hover:bg-slate-100 dark:hover:bg-white/10"}`}>
+                `flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium underline-offset-4 ${isActive ? "text-pine underline decoration-2 dark:text-[#7FC8B4]" : "opacity-75 hover:opacity-100 hover:underline"}`}>
                 <Icon size={15} />{label}
               </NavLink>
             ))}
@@ -62,12 +62,12 @@ export default function App() {
         </div>
         <nav className="flex gap-1 overflow-x-auto px-4 pb-2 lg:hidden">
           {nav.map(([to, label]) => (
-            <NavLink key={to} to={to} className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/10">{label}</NavLink>
+            <NavLink key={to} to={to} className="whitespace-nowrap px-2.5 py-1.5 text-sm font-medium opacity-80 hover:opacity-100">{label}</NavLink>
           ))}
         </nav>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8">
+      <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/roadmaps" element={<RoadmapsPage />} />
@@ -86,15 +86,16 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-white/10">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:grid-cols-3">
+      <footer className="mt-16 border-t-2 border-ink/70 dark:border-white/40">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3 md:px-8">
           <div>
-            <p className="font-extrabold">TechVerse Hub</p>
+            <p className="font-serif text-2xl font-semibold">TechVerse Hub</p>
             <p className="mt-1 text-sm opacity-70">Learn. Build. Connect. Grow.</p>
-            <p className="mt-2 text-sm font-semibold text-electric">{FOUNDER}</p>
+            <p className="mt-4 text-sm font-semibold">{FOUNDER}</p>
+            <p className="mt-1 text-xs opacity-50">Built in India, for India's learners.<br />Last updated December 2026.</p>
           </div>
           <div className="text-sm">
-            <p className="mb-2 font-bold">Explore</p>
+            <p className="eyebrow mb-3">Explore</p>
             <div className="grid gap-1 opacity-80">
               <Link to="/roadmaps">Learning Roadmaps</Link><Link to="/ai-tools">AI Tools Hub</Link>
               <Link to="/jobs">Job Board</Link><Link to="/community">Community</Link>
@@ -118,7 +119,7 @@ function Newsletter() {
   };
   return (
     <form onSubmit={submit} className="text-sm">
-      <p className="mb-2 font-bold">Technology updates, weekly</p>
+      <p className="eyebrow mb-3">The Sunday Letter</p>
       <div className="flex gap-2">
         <input className="input" name="email" type="email" required placeholder="you@example.com" />
         <button className="btn">Subscribe</button>
@@ -128,8 +129,16 @@ function Newsletter() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="mt-12"><h2 className="mb-4 text-2xl font-extrabold">{title}</h2>{children}</section>;
+function Section({ title, children, index }: { title: string; children: React.ReactNode; index?: string }) {
+  return (
+    <section className="mt-16">
+      <div className="mb-6 flex items-baseline gap-4 border-t border-ink/20 pt-5 dark:border-white/20">
+        {index && <span className="font-serif text-sm italic text-pine dark:text-[#7FC8B4]">{index}</span>}
+        <h2 className="text-3xl font-semibold">{title}</h2>
+      </div>
+      {children}
+    </section>
+  );
 }
 
 function HomePage() {
@@ -141,26 +150,34 @@ function HomePage() {
   }, []);
   return (
     <>
-      <div className="overflow-hidden rounded-3xl bg-navy px-6 py-14 text-white md:px-12">
-        <p className="chip !bg-white/10 !text-white">Learn. Build. Connect. Grow.</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">
-          Your Gateway to the World of Technology.
+      <div className="border-b-2 border-ink/70 pb-12 pt-6 dark:border-white/40 md:pt-10">
+        <p className="eyebrow">A community for India's tech learners — Learn · Build · Connect · Grow</p>
+        <h1 className="mt-5 max-w-4xl text-5xl font-semibold leading-[1.05] md:text-7xl">
+          Learn the skills.<br />Build the proof.<br /><span className="italic text-pine dark:text-[#7FC8B4]">Grow together.</span>
         </h1>
-        <p className="mt-4 max-w-2xl text-lg text-slate-300">
-          Learn in-demand skills, explore AI tools, discover career opportunities and
-          build your future with a growing technology community.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link className="btn" to="/roadmaps">Explore TechVerse</Link>
-          <Link className="btn-ghost !border-white/30 text-white" to="/login">Join Community</Link>
+        <div className="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+          <p className="max-w-xl text-lg leading-relaxed opacity-80">
+            Roadmaps with real projects, an honest AI tools directory, verified jobs —
+            no fake listings, ever — and a community of students and engineers
+            learning in public.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link className="btn" to="/roadmaps">Start a roadmap →</Link>
+            <Link className="btn-ghost" to="/login">Join the community</Link>
+          </div>
         </div>
-        <p className="mt-5 text-sm font-semibold text-sky-300">{FOUNDER}</p>
+        <p className="mt-10 flex flex-wrap gap-x-8 gap-y-1 border-t border-ink/15 pt-4 text-sm dark:border-white/15">
+          <span><b className="font-serif text-base">8</b> career roadmaps</span>
+          <span><b className="font-serif text-base">Verified-only</b> job board</span>
+          <span><b className="font-serif text-base">Free</b> to learn</span>
+          <span className="ml-auto font-semibold">{FOUNDER}</span>
+        </p>
       </div>
 
-      <Section title="Explore Learning Paths">
+      <Section title="Learning paths" index="01">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {fallbackRoadmaps.map((r) => (
-            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card transition hover:-translate-y-0.5 hover:shadow-md">
+            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card transition hover:-translate-y-0.5 hover:border-pine/60">
               <GraduationCap className="text-electric" />
               <h3 className="mt-2 font-bold">{r.title}</h3>
               <p className="mt-1 text-sm opacity-70">{r.overview}</p>
@@ -169,13 +186,13 @@ function HomePage() {
         </div>
       </Section>
 
-      <Section title="Discover AI Tools">
+      <Section title="AI tools, honestly reviewed" index="02">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tools.slice(0, 6).map((t) => <ToolCard key={t.id} tool={t} />)}
         </div>
       </Section>
 
-      <Section title="Latest Job Opportunities">
+      <Section title="Verified opportunities" index="03">
         <p className="mb-3 flex items-center gap-2 text-sm opacity-75">
           <ShieldCheck size={16} className="text-emerald-500" />
           Verified-only board. Sample rows are clearly labelled — no fake openings, ever.
@@ -183,9 +200,11 @@ function HomePage() {
         <div className="grid gap-4 md:grid-cols-2">{jobs.slice(0, 4).map((j) => <JobCard key={j.id} job={j} />)}</div>
       </Section>
 
-      <div className="mt-14 rounded-3xl bg-electric px-6 py-10 text-center text-white">
-        <h2 className="text-3xl font-extrabold">Your next opportunity starts with learning.</h2>
-        <Link to="/roadmaps" className="btn mt-5 !bg-white !text-electric">Start a roadmap</Link>
+      <div className="mt-20 border-y-2 border-ink/70 py-12 text-center dark:border-white/40">
+        <p className="eyebrow">Begin today</p>
+        <h2 className="mx-auto mt-3 max-w-2xl text-4xl font-semibold">Your next opportunity starts with learning.</h2>
+        <Link to="/roadmaps" className="btn mt-6">Start a roadmap →</Link>
+        <p className="mt-4 text-sm opacity-60">{FOUNDER}</p>
       </div>
     </>
   );
@@ -196,18 +215,18 @@ function RoadmapsPage() {
   useEffect(() => { apiOrFallback("/roadmaps", fallbackRoadmaps).then(setRows); }, []);
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Learning Roadmaps</h1>
+      <h1 className="text-3xl font-semibold">Learning Roadmaps</h1>
       <p className="mt-1 opacity-70">Beginner to advanced, with projects and interview preparation.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {rows.map((r) => {
           const done = r.completed_topics?.length || 0;
           const pct = Math.round((done / r.topics.length) * 100);
           return (
-            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card hover:shadow-md">
+            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card hover:border-pine/60">
               <h3 className="font-bold">{r.title}</h3>
               <p className="mt-1 text-sm opacity-70">{r.overview}</p>
               <p className="mt-3 text-xs opacity-60">Estimated: {r.duration}</p>
-              <div className="mt-2 h-2 rounded-full bg-slate-200 dark:bg-white/10">
+              <div className="mt-2 h-2 rounded-full bg-ink/10 dark:bg-white/10">
                 <div className="h-2 rounded-full bg-electric" style={{ width: `${pct}%` }} />
               </div>
               <p className="mt-1 text-xs opacity-60">{pct}% complete</p>
@@ -247,10 +266,10 @@ function RoadmapDetail({ user }: { user: User | null }) {
   const pct = Math.round((done.length / roadmap.topics.length) * 100);
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl font-extrabold">{roadmap.title} Roadmap</h1>
+      <h1 className="text-3xl font-semibold">{roadmap.title} Roadmap</h1>
       <p className="mt-2 opacity-75">{roadmap.overview}</p>
       <p className="mt-2 text-sm opacity-60">Estimated duration: {roadmap.duration} · {pct}% complete</p>
-      <div className="mt-3 h-3 rounded-full bg-slate-200 dark:bg-white/10">
+      <div className="mt-3 h-3 rounded-full bg-ink/10 dark:bg-white/10">
         <div className="h-3 rounded-full bg-electric transition-all" style={{ width: `${pct}%` }} />
       </div>
       {!user && <p className="mt-3 text-sm opacity-70">Progress is saved on this device. <Link className="text-electric underline" to="/login">Log in</Link> to sync it to your account.</p>}
@@ -258,7 +277,7 @@ function RoadmapDetail({ user }: { user: User | null }) {
       <div className="mt-6 grid gap-3">
         {roadmap.topics.map((topic, i) => (
           <label key={topic} className="card flex cursor-pointer items-center gap-3 !p-4">
-            <input type="checkbox" checked={done.includes(topic)} onChange={() => toggle(topic)} className="h-5 w-5 accent-blue-600" />
+            <input type="checkbox" checked={done.includes(topic)} onChange={() => toggle(topic)} className="h-5 w-5 accent-[#0E5A4C]" />
             <span className={done.includes(topic) ? "line-through opacity-60" : ""}>
               <span className="mr-2 text-xs font-bold text-electric">STEP {i + 1}</span>{topic}
             </span>
@@ -312,7 +331,7 @@ function ToolsPage({ user }: { user: User | null }) {
     (!category || t.category === category));
   return (
     <>
-      <h1 className="text-3xl font-extrabold">AI Tools Hub</h1>
+      <h1 className="text-3xl font-semibold">AI Tools Hub</h1>
       <div className="mt-5 flex flex-wrap gap-3">
         <label className="relative min-w-64 flex-1">
           <Search className="absolute left-3 top-2.5 opacity-50" size={16} />
@@ -402,7 +421,7 @@ function JobsPage({ user }: { user: User | null }) {
   };
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Job & Internship Board</h1>
+      <h1 className="text-3xl font-semibold">Job & Internship Board</h1>
       <p className="mt-1 opacity-70">Verified-only. We never fabricate openings or application links.</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <input className="input min-w-64 flex-1" placeholder="Search title, company or skill…" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -415,7 +434,7 @@ function JobsPage({ user }: { user: User | null }) {
       </div>
       {user && (
         <form onSubmit={submit} className="card mt-10 grid gap-3 md:grid-cols-2">
-          <h2 className="text-xl font-extrabold md:col-span-2">Submit a job for verification</h2>
+          <h2 className="text-xl font-semibold md:col-span-2">Submit a job for verification</h2>
           {["company", "title", "location", "experience", "skills", "application_url", "source", "category"].map((name) => (
             <input key={name} className="input" name={name} required placeholder={name.replace("_", " ")} />
           ))}
@@ -445,7 +464,7 @@ function CommunityPage({ user }: { user: User | null }) {
   };
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Community Discussions</h1>
+      <h1 className="text-3xl font-semibold">Community Discussions</h1>
       {user ? (
         <form onSubmit={submit} className="card mt-6 grid gap-3">
           <input className="input" name="title" required minLength={5} placeholder="Ask a question or share what you learned" />
@@ -463,7 +482,7 @@ function CommunityPage({ user }: { user: User | null }) {
       ) : <p className="mt-3 opacity-70"><Link className="text-electric underline" to="/login">Log in</Link> to join the discussion.</p>}
       <div className="mt-6 grid gap-4">
         {rows.map((d) => (
-          <Link key={d.id} to={`/community/${d.id}`} className="card hover:shadow-md">
+          <Link key={d.id} to={`/community/${d.id}`} className="card hover:border-pine/60">
             <span className="chip">{d.category}</span>
             {d.is_sample && <span className="chip ml-2 !bg-amber-100 !text-amber-700">SAMPLE</span>}
             <h3 className="mt-2 font-bold">{d.title}</h3>
@@ -492,13 +511,13 @@ function DiscussionDetail({ user }: { user: User | null }) {
   return (
     <div className="mx-auto max-w-3xl">
       <span className="chip">{row.category}</span>
-      <h1 className="mt-3 text-3xl font-extrabold">{row.title}</h1>
+      <h1 className="mt-3 text-3xl font-semibold">{row.title}</h1>
       <p className="mt-1 text-sm opacity-60">by {row.author_name}</p>
       <p className="mt-4 whitespace-pre-wrap">{row.body}</p>
       {user && <button className="btn-ghost mt-4" onClick={async () => {
         await api(`/discussions/${id}/like`, { method: "POST" }); load();
       }}>♥ Like ({row.likes || 0})</button>}
-      <h2 className="mt-8 text-xl font-extrabold">Comments</h2>
+      <h2 className="mt-8 text-xl font-semibold">Comments</h2>
       <div className="mt-3 grid gap-3">
         {(row.comments || []).map((c: AnyRow) => (
           <div key={c.id} className="card !p-4"><p className="text-sm font-bold">{c.author_name}</p><p className="mt-1">{c.body}</p></div>
@@ -534,7 +553,7 @@ function ProjectsPage({ user }: { user: User | null }) {
   };
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Project Showcase</h1>
+      <h1 className="text-3xl font-semibold">Project Showcase</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((p) => (
           <div key={p.id} className="card">
@@ -553,7 +572,7 @@ function ProjectsPage({ user }: { user: User | null }) {
       </div>
       {user && (
         <form onSubmit={submit} className="card mt-10 grid gap-3 md:grid-cols-2">
-          <h2 className="text-xl font-extrabold md:col-span-2">Showcase your project</h2>
+          <h2 className="text-xl font-semibold md:col-span-2">Showcase your project</h2>
           <input className="input" name="title" required placeholder="Project title" />
           <input className="input" name="tech_stack" placeholder="Tech stack, comma separated" />
           <input className="input" name="github_url" placeholder="GitHub repository URL" />
@@ -578,7 +597,7 @@ function ResourcesPage({ user }: { user: User | null }) {
   const visible = rows.filter((r) => !q || (r.title + r.type).toLowerCase().includes(q.toLowerCase()));
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Learning Resources</h1>
+      <h1 className="text-3xl font-semibold">Learning Resources</h1>
       <input className="input mt-5 max-w-xl" placeholder="Search resources…" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((r) => (
@@ -603,7 +622,7 @@ function EventsPage({ user }: { user: User | null }) {
   useEffect(() => { load(); }, []);
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Events & Webinars</h1>
+      <h1 className="text-3xl font-semibold">Events & Webinars</h1>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {rows.map((ev) => (
           <div key={ev.id} className="card">
@@ -627,11 +646,11 @@ function DashboardPage({ user }: { user: User | null }) {
   if (!user) return <p>Please <Link className="text-electric underline" to="/login">log in</Link> to see your dashboard.</p>;
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Welcome back, {user.name.split(" ")[0]} 👋</h1>
+      <h1 className="text-3xl font-semibold">Welcome back, {user.name.split(" ")[0]} </h1>
       <p className="mt-1 opacity-70">{user.headline || "Keep learning, building and connecting."} · Role: {user.role}</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[["My Learning", "/roadmaps"], ["Saved Jobs", "/jobs"], ["Community", "/community"], ["My Projects", "/projects"]]
-          .map(([label, to]) => <Link key={to} to={to} className="card font-bold hover:shadow-md">{label} →</Link>)}
+          .map(([label, to]) => <Link key={to} to={to} className="card font-bold hover:border-pine/60">{label} →</Link>)}
       </div>
       {user.role === "admin" && <Link className="btn mt-6" to="/admin">Open Admin Dashboard</Link>}
       <Section title="Notifications">
@@ -650,15 +669,15 @@ function AdminPage({ user }: { user: User | null }) {
   const load = () => api<AnyRow>("/admin/dashboard").then(setData).catch((e) => setError(e.message));
   useEffect(() => { if (user) load(); }, [user]);
   if (!user) return <p>Log in with an admin account.</p>;
-  if (error) return <div className="card"><h1 className="text-2xl font-extrabold">Admin</h1>
+  if (error) return <div className="card"><h1 className="text-2xl font-semibold">Admin</h1>
     <p className="mt-2 opacity-75">{error}. Create the first admin by setting ADMIN_EMAIL and ADMIN_PASSWORD in the backend environment, then restart the API.</p></div>;
   if (!data) return <p>Loading admin dashboard…</p>;
   return (
     <>
-      <h1 className="text-3xl font-extrabold">Admin Dashboard</h1>
+      <h1 className="text-3xl font-semibold">Admin Dashboard</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(data.metrics).map(([key, value]) => (
-          <div key={key} className="card"><p className="text-3xl font-extrabold">{String(value)}</p>
+          <div key={key} className="card"><p className="text-3xl font-semibold">{String(value)}</p>
             <p className="mt-1 text-sm capitalize opacity-60">{key.replaceAll("_", " ")}</p></div>
         ))}
       </div>
@@ -726,7 +745,7 @@ function AuthPage({ save }: { save: (u: User | null, t?: string) => void }) {
   };
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-3xl font-extrabold">{mode === "register" ? "Join TechVerse Hub" : "Welcome back"}</h1>
+      <h1 className="text-3xl font-semibold">{mode === "register" ? "Join TechVerse Hub" : "Welcome back"}</h1>
       <form onSubmit={submit} className="card mt-6 grid gap-3">
         {mode === "register" && <>
           <input className="input" name="name" required placeholder="Full name" />
@@ -759,7 +778,7 @@ function AboutPage() {
   };
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl font-extrabold">About TechVerse Hub</h1>
+      <h1 className="text-3xl font-semibold">About TechVerse Hub</h1>
       <p className="mt-3 opacity-80">
         TechVerse Hub is an accessible technology ecosystem where students, freshers,
         working professionals and enthusiasts learn skills, discover opportunities,
@@ -767,14 +786,14 @@ function AboutPage() {
       </p>
       <div className="card mt-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-electric">Founder</p>
-        <h2 className="mt-1 text-2xl font-extrabold">{FOUNDER}</h2>
+        <h2 className="mt-1 text-2xl font-semibold">{FOUNDER}</h2>
         <p className="mt-2 opacity-75">
           Building TechVerse Hub so India's learners have one trusted place to learn,
           build, connect and grow.
         </p>
       </div>
       <form onSubmit={submit} className="card mt-8 grid gap-3">
-        <h2 className="text-xl font-extrabold">Contact us</h2>
+        <h2 className="text-xl font-semibold">Contact us</h2>
         <input className="input" name="name" required placeholder="Your name" />
         <input className="input" name="email" type="email" required placeholder="Email" />
         <textarea className="input" name="message" required minLength={10} placeholder="Message" />

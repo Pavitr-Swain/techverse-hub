@@ -5,12 +5,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: "#07111f",
-        panel: "#0d1b2e",
-        electric: "#2f7bff",
-        violet2: "#8b5cf6",
+        paper: "#FAF6EE",
+        cream: "#F3ECDD",
+        ink: "#1C1A16",
+        pine: "#0E5A4C",
+        pinedark: "#0A4439",
+        clay: "#C05621",
+        navy: "#14201C",
+        panel: "#1B2A25",
+        electric: "#0E5A4C",
+        violet2: "#0E5A4C",
       },
-      fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+      fontFamily: {
+        sans: ["'Public Sans'", "system-ui", "sans-serif"],
+        serif: ["Fraunces", "Georgia", "serif"],
+      },
     },
   },
   plugins: [],
