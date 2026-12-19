@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://techversehub.in/sitemap.xml
