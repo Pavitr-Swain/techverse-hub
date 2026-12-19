@@ -63,3 +63,25 @@ def test_admin_requires_role():
     with client:
         headers = auth_headers("plain@example.com")
         assert client.get("/api/v1/admin/dashboard", headers=headers).status_code == 403
+
+
+def test_portfolio_contact():
+    with client:
+        res = client.post("/api/v1/contact", json={
+            "name": "Recruiter Test", "email": "recruiter@example.com",
+            "subject": "Data Engineer role",
+            "message": "Hi Pavitr, great portfolio. We would like to talk.",
+            "website": "", "source": "portfolio"})
+        assert res.status_code == 201, res.text
+        assert res.json()["ok"] is True
+        # Honeypot: silently accepted, nothing stored (no id returned).
+        bot = client.post("/api/v1/contact", json={
+            "name": "Bot", "email": "bot@example.com",
+            "message": "spam spam spam spam", "website": "http://spam.example",
+            "source": "portfolio"})
+        assert bot.status_code == 201 and "id" not in bot.json()
+        # Validation still enforced.
+        bad = client.post("/api/v1/contact", json={
+            "name": "A", "email": "not-an-email", "message": "short",
+            "source": "portfolio"})
+        assert bad.status_code == 422

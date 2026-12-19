@@ -88,9 +88,13 @@ class NewsletterIn(BaseModel):
 
 
 class ContactIn(BaseModel):
-    name: str
+    name: str = Field(min_length=2, max_length=100)
     email: EmailStr
-    message: str = Field(min_length=10, max_length=4000)
+    subject: str = Field(default="Portfolio contact", max_length=200)
+    message: str = Field(min_length=10, max_length=5000)
+    # Honeypot: real visitors leave this empty; bots that fill it are dropped.
+    website: str = Field(default="", max_length=200)
+    source: str = Field(default="techverse-hub", max_length=60)
 
 
 class ReportIn(BaseModel):

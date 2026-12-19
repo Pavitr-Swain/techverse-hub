@@ -22,6 +22,10 @@ async def metrics() -> dict:
         "newsletter_subscribers": len(await store.list("newsletter")),
         "open_reports": len([r for r in await store.list("reports")
                              if r.get("status") == "open"]),
+        "portfolio_messages": len(await store.list("portfolio_messages")),
+        "portfolio_messages_new": len(
+            [m for m in await store.list("portfolio_messages")
+             if m.get("status") == "new"]),
     }
 
 
@@ -36,6 +40,12 @@ async def dashboard(_=Depends(require_role("admin"))):
         "reports": await store.list("reports"),
         "users": [public_user(u) for u in await store.list("users")],
         "newsletter": await store.list("newsletter"),
+        "portfolio_messages": sorted(
+            await store.list("portfolio_messages"),
+            key=lambda m: m.get("created_at", ""), reverse=True),
+        "contact_messages": sorted(
+            await store.list("contact_messages"),
+            key=lambda m: m.get("created_at", ""), reverse=True),
     }
 
 

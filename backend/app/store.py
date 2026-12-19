@@ -16,6 +16,7 @@ COLLECTIONS = [
     "jobs", "job_state", "discussions", "comments", "discussion_likes",
     "projects", "resources", "bookmarks", "events", "event_rsvps",
     "notifications", "newsletter", "reports", "admin_log", "contact_messages",
+    "portfolio_messages",
 ]
 
 
