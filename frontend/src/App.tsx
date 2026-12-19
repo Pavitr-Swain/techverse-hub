@@ -36,17 +36,17 @@ export default function App() {
   ] as const;
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper/95 dark:border-white/10 dark:bg-navy/95">
+      <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur dark:border-white/10 dark:bg-navy/90">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
-          <Link to="/" className="flex items-baseline gap-2">
-            <span className="font-serif text-[22px] font-semibold tracking-tight">TechVerse<span className="text-pine dark:text-[#7FC8B4]"> Hub</span></span>
-            <span className="hidden text-[10px] font-bold uppercase tracking-[0.2em] opacity-50 xl:inline">Est. India</span>
+          <Link to="/" className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-extrabold text-white dark:bg-white dark:text-black">T<span className="text-[#00C853]">.</span></span>
+            <span className="text-[17px] font-bold tracking-tight">TechVerse Hub</span>
           </Link>
-          <nav className="ml-2 hidden flex-1 gap-1 lg:flex">
-            {nav.map(([to, label, Icon]) => (
+          <nav className="ml-4 hidden flex-1 gap-0.5 lg:flex">
+            {nav.map(([to, label]) => (
               <NavLink key={to} to={to} className={({ isActive }) =>
-                `flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium underline-offset-4 ${isActive ? "text-pine underline decoration-2 dark:text-[#7FC8B4]" : "opacity-75 hover:opacity-100 hover:underline"}`}>
-                <Icon size={15} />{label}
+                `rounded-md px-3 py-1.5 text-sm font-medium transition ${isActive ? "bg-cream text-ink dark:bg-white/10 dark:text-white" : "text-black/60 hover:bg-cream hover:text-ink dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"}`}>
+                {label}
               </NavLink>
             ))}
           </nav>
@@ -58,7 +58,7 @@ export default function App() {
               <Link className="btn-ghost" to="/dashboard"><LayoutDashboard size={15} />{user.name.split(" ")[0]}</Link>
               <button className="btn-ghost" onClick={() => save(null)}>Logout</button>
             </>
-          ) : <Link className="btn" to="/login">Join Community</Link>}
+          ) : <><Link className="btn-ghost hidden sm:inline-flex" to="/login">Log in</Link><Link className="btn" to="/login">Get started free</Link></>}
         </div>
         <nav className="flex gap-1 overflow-x-auto px-4 pb-2 lg:hidden">
           {nav.map(([to, label]) => (
@@ -67,7 +67,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
+      <main className="mx-auto max-w-7xl px-5 py-10 md:px-8">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/roadmaps" element={<RoadmapsPage />} />
@@ -86,23 +86,40 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="mt-16 border-t-2 border-ink/70 dark:border-white/40">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3 md:px-8">
-          <div>
-            <p className="font-serif text-2xl font-semibold">TechVerse Hub</p>
-            <p className="mt-1 text-sm opacity-70">Learn. Build. Connect. Grow.</p>
+      <footer className="mt-20 border-t border-line bg-cream/60 dark:border-white/10 dark:bg-white/[0.03]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-4 md:px-8">
+          <div className="md:col-span-2">
+            <p className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-extrabold text-white dark:bg-white dark:text-black">T<span className="text-[#00C853]">.</span></span>
+              <span className="text-[17px] font-bold tracking-tight">TechVerse Hub</span>
+            </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-black/60 dark:text-white/60">The career platform for India's tech learners. Roadmaps, AI tools, verified jobs and community — in one place.</p>
             <p className="mt-4 text-sm font-semibold">{FOUNDER}</p>
-            <p className="mt-1 text-xs opacity-50">Built in India, for India's learners.<br />Last updated December 2026.</p>
           </div>
           <div className="text-sm">
-            <p className="eyebrow mb-3">Explore</p>
-            <div className="grid gap-1 opacity-80">
-              <Link to="/roadmaps">Learning Roadmaps</Link><Link to="/ai-tools">AI Tools Hub</Link>
-              <Link to="/jobs">Job Board</Link><Link to="/community">Community</Link>
-              <Link to="/about">About & Founder</Link>
+            <p className="mb-3 font-semibold">Product</p>
+            <div className="grid gap-2 text-black/60 dark:text-white/60">
+              <Link className="hover:text-ink dark:hover:text-white" to="/roadmaps">Learning Roadmaps</Link>
+              <Link className="hover:text-ink dark:hover:text-white" to="/ai-tools">AI Tools Hub</Link>
+              <Link className="hover:text-ink dark:hover:text-white" to="/jobs">Job Board</Link>
+              <Link className="hover:text-ink dark:hover:text-white" to="/events">Events</Link>
             </div>
           </div>
-          <Newsletter />
+          <div className="text-sm">
+            <p className="mb-3 font-semibold">Company</p>
+            <div className="grid gap-2 text-black/60 dark:text-white/60">
+              <Link className="hover:text-ink dark:hover:text-white" to="/community">Community</Link>
+              <Link className="hover:text-ink dark:hover:text-white" to="/projects">Projects</Link>
+              <Link className="hover:text-ink dark:hover:text-white" to="/resources">Resources</Link>
+              <Link className="hover:text-ink dark:hover:text-white" to="/about">About & Founder</Link>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-line dark:border-white/10">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-5 py-5 md:px-8">
+            <p className="text-xs text-black/50 dark:text-white/50">© 2026 TechVerse Hub · Learn. Build. Connect. Grow.</p>
+            <div className="ml-auto w-full max-w-md"><Newsletter /></div>
+          </div>
         </div>
       </footer>
     </div>
@@ -119,7 +136,6 @@ function Newsletter() {
   };
   return (
     <form onSubmit={submit} className="text-sm">
-      <p className="eyebrow mb-3">The Sunday Letter</p>
       <div className="flex gap-2">
         <input className="input" name="email" type="email" required placeholder="you@example.com" />
         <button className="btn">Subscribe</button>
@@ -129,12 +145,12 @@ function Newsletter() {
   );
 }
 
-function Section({ title, children, index }: { title: string; children: React.ReactNode; index?: string }) {
+function Section({ title, children, sub }: { title: string; children: React.ReactNode; index?: string; sub?: string }) {
   return (
-    <section className="mt-16">
-      <div className="mb-6 flex items-baseline gap-4 border-t border-ink/20 pt-5 dark:border-white/20">
-        {index && <span className="font-serif text-sm italic text-pine dark:text-[#7FC8B4]">{index}</span>}
-        <h2 className="text-3xl font-semibold">{title}</h2>
+    <section className="mt-20">
+      <div className="mb-8 max-w-2xl">
+        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
+        {sub && <p className="mt-2 text-black/60 dark:text-white/60">{sub}</p>}
       </div>
       {children}
     </section>
@@ -150,34 +166,73 @@ function HomePage() {
   }, []);
   return (
     <>
-      <div className="border-b-2 border-ink/70 pb-12 pt-6 dark:border-white/40 md:pt-10">
-        <p className="eyebrow">A community for India's tech learners — Learn · Build · Connect · Grow</p>
-        <h1 className="mt-5 max-w-4xl text-5xl font-semibold leading-[1.05] md:text-7xl">
-          Learn the skills.<br />Build the proof.<br /><span className="italic text-pine dark:text-[#7FC8B4]">Grow together.</span>
+      <div className="mx-auto max-w-3xl pb-4 pt-10 text-center md:pt-16">
+        <span className="chip !bg-[#E6F6EC] !px-3 !py-1 !text-[12px] !font-semibold !text-pine dark:!bg-[#00C853]/15 dark:!text-[#00C853]">● Now live — free for every learner in India</span>
+        <h1 className="mt-6 text-5xl font-extrabold leading-[1.04] tracking-tight md:text-7xl">
+          Your tech career,<br />on one platform<span className="text-[#00A651]">.</span>
         </h1>
-        <div className="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-          <p className="max-w-xl text-lg leading-relaxed opacity-80">
-            Roadmaps with real projects, an honest AI tools directory, verified jobs —
-            no fake listings, ever — and a community of students and engineers
-            learning in public.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link className="btn" to="/roadmaps">Start a roadmap →</Link>
-            <Link className="btn-ghost" to="/login">Join the community</Link>
-          </div>
-        </div>
-        <p className="mt-10 flex flex-wrap gap-x-8 gap-y-1 border-t border-ink/15 pt-4 text-sm dark:border-white/15">
-          <span><b className="font-serif text-base">8</b> career roadmaps</span>
-          <span><b className="font-serif text-base">Verified-only</b> job board</span>
-          <span><b className="font-serif text-base">Free</b> to learn</span>
-          <span className="ml-auto font-semibold">{FOUNDER}</span>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-black/60 dark:text-white/60">
+          Structured roadmaps, an honest AI tools directory, verified jobs and a
+          community learning in public. No fake listings. No noise.
         </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link className="btn !px-6 !py-3 !text-[15px]" to="/roadmaps">Start learning — it's free</Link>
+          <Link className="btn-ghost !px-6 !py-3 !text-[15px]" to="/jobs">Browse verified jobs</Link>
+        </div>
+        <p className="mt-4 text-sm text-black/45 dark:text-white/45">{FOUNDER}</p>
       </div>
 
-      <Section title="Learning paths" index="01">
+      <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-line bg-white shadow-panel dark:border-white/10 dark:bg-panel">
+        <div className="flex items-center gap-2 border-b border-line px-4 py-3 dark:border-white/10">
+          <span className="h-3 w-3 rounded-full bg-black/15 dark:bg-white/20" /><span className="h-3 w-3 rounded-full bg-black/15 dark:bg-white/20" /><span className="h-3 w-3 rounded-full bg-[#00C853]" />
+          <span className="ml-3 rounded-md bg-cream px-3 py-1 text-xs text-black/50 dark:bg-white/10 dark:text-white/50">techverse-hub-three.vercel.app/dashboard</span>
+        </div>
+        <div className="grid gap-0 md:grid-cols-[220px_1fr]">
+          <div className="hidden border-r border-line p-5 dark:border-white/10 md:block">
+            <p className="text-xs font-semibold uppercase tracking-wider text-black/40 dark:text-white/40">My learning</p>
+            <div className="mt-3 grid gap-1 text-sm font-medium">
+              <span className="rounded-md bg-[#E6F6EC] px-3 py-2 text-pine dark:bg-[#00C853]/15 dark:text-[#00C853]">Data Analyst</span>
+              <span className="px-3 py-2 text-black/60 dark:text-white/60">AI Engineer</span>
+              <span className="px-3 py-2 text-black/60 dark:text-white/60">Cloud Engineer</span>
+              <span className="px-3 py-2 text-black/60 dark:text-white/60">Full Stack</span>
+            </div>
+          </div>
+          <div className="p-5 md:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-bold">Data Analyst roadmap</p>
+              <span className="chip !bg-[#E6F6EC] !text-pine dark:!bg-[#00C853]/15 dark:!text-[#00C853]">In progress</span>
+            </div>
+            <div className="mt-4 grid gap-3 text-sm">
+              {[["SQL foundations", 100], ["Python for analysis", 72], ["Power BI dashboards", 35]].map(([label, pct]) => (
+                <div key={label as string}>
+                  <div className="flex justify-between"><span className="font-medium">{label}</span><span className="text-black/45 dark:text-white/45">{pct}%</span></div>
+                  <div className="mt-1.5 h-2 rounded-full bg-black/5 dark:bg-white/10"><div className="h-2 rounded-full bg-[#00A651]" style={{ width: `${pct}%` }} /></div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[["8", "career roadmaps"], ["Verified", "job board only"], ["Free", "to start learning"]].map(([big, small]) => (
+                <div key={small} className="rounded-xl border border-line p-4 dark:border-white/10">
+                  <p className="text-xl font-extrabold tracking-tight">{big}</p>
+                  <p className="mt-0.5 text-xs text-black/50 dark:text-white/50">{small}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-14 max-w-5xl">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-black/40 dark:text-white/40">Built for every stage of the journey</p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-[15px] font-bold text-black/35 dark:text-white/35">
+          <span>Students</span><span>Freshers</span><span>Data Engineers</span><span>AI Builders</span><span>Cloud Engineers</span><span>Career Switchers</span>
+        </div>
+      </div>
+
+      <Section title="Roadmaps that end in proof" sub="Eight structured paths with projects and interview preparation — track progress topic by topic.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {fallbackRoadmaps.map((r) => (
-            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card transition hover:-translate-y-0.5 hover:border-pine/60">
+            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card transition hover:-translate-y-0.5 hover:border-black/25 dark:hover:border-white/30">
               <GraduationCap className="text-electric" />
               <h3 className="mt-2 font-bold">{r.title}</h3>
               <p className="mt-1 text-sm opacity-70">{r.overview}</p>
@@ -186,13 +241,13 @@ function HomePage() {
         </div>
       </Section>
 
-      <Section title="AI tools, honestly reviewed" index="02">
+      <Section title="AI tools, honestly reviewed" sub="A searchable directory of real tools with pricing and community ratings.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tools.slice(0, 6).map((t) => <ToolCard key={t.id} tool={t} />)}
         </div>
       </Section>
 
-      <Section title="Verified opportunities" index="03">
+      <Section title="Verified opportunities" sub="Every listing is checked before it appears. Sample rows are labelled.">
         <p className="mb-3 flex items-center gap-2 text-sm opacity-75">
           <ShieldCheck size={16} className="text-emerald-500" />
           Verified-only board. Sample rows are clearly labelled — no fake openings, ever.
@@ -200,11 +255,11 @@ function HomePage() {
         <div className="grid gap-4 md:grid-cols-2">{jobs.slice(0, 4).map((j) => <JobCard key={j.id} job={j} />)}</div>
       </Section>
 
-      <div className="mt-20 border-y-2 border-ink/70 py-12 text-center dark:border-white/40">
-        <p className="eyebrow">Begin today</p>
-        <h2 className="mx-auto mt-3 max-w-2xl text-4xl font-semibold">Your next opportunity starts with learning.</h2>
-        <Link to="/roadmaps" className="btn mt-6">Start a roadmap →</Link>
-        <p className="mt-4 text-sm opacity-60">{FOUNDER}</p>
+      <div className="mt-24 rounded-3xl bg-ink px-6 py-16 text-center text-white dark:bg-white dark:text-black">
+        <h2 className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">Start today. Thank yourself in six months.</h2>
+        <p className="mx-auto mt-4 max-w-md text-white/60 dark:text-black/60">Pick a roadmap, build in public, and let the community keep you honest.</p>
+        <Link to="/login" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#00C853] px-6 py-3 text-[15px] font-bold text-black transition hover:bg-[#00A651] hover:text-white">Create your free account</Link>
+        <p className="mt-5 text-sm text-white/50 dark:text-black/50">{FOUNDER}</p>
       </div>
     </>
   );
@@ -222,11 +277,11 @@ function RoadmapsPage() {
           const done = r.completed_topics?.length || 0;
           const pct = Math.round((done / r.topics.length) * 100);
           return (
-            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card hover:border-pine/60">
+            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card hover:border-black/25 dark:hover:border-white/30">
               <h3 className="font-bold">{r.title}</h3>
               <p className="mt-1 text-sm opacity-70">{r.overview}</p>
               <p className="mt-3 text-xs opacity-60">Estimated: {r.duration}</p>
-              <div className="mt-2 h-2 rounded-full bg-ink/10 dark:bg-white/10">
+              <div className="mt-2 h-2 rounded-full bg-black/5 dark:bg-white/10">
                 <div className="h-2 rounded-full bg-electric" style={{ width: `${pct}%` }} />
               </div>
               <p className="mt-1 text-xs opacity-60">{pct}% complete</p>
@@ -269,7 +324,7 @@ function RoadmapDetail({ user }: { user: User | null }) {
       <h1 className="text-3xl font-semibold">{roadmap.title} Roadmap</h1>
       <p className="mt-2 opacity-75">{roadmap.overview}</p>
       <p className="mt-2 text-sm opacity-60">Estimated duration: {roadmap.duration} · {pct}% complete</p>
-      <div className="mt-3 h-3 rounded-full bg-ink/10 dark:bg-white/10">
+      <div className="mt-3 h-3 rounded-full bg-black/5 dark:bg-white/10">
         <div className="h-3 rounded-full bg-electric transition-all" style={{ width: `${pct}%` }} />
       </div>
       {!user && <p className="mt-3 text-sm opacity-70">Progress is saved on this device. <Link className="text-electric underline" to="/login">Log in</Link> to sync it to your account.</p>}
@@ -277,7 +332,7 @@ function RoadmapDetail({ user }: { user: User | null }) {
       <div className="mt-6 grid gap-3">
         {roadmap.topics.map((topic, i) => (
           <label key={topic} className="card flex cursor-pointer items-center gap-3 !p-4">
-            <input type="checkbox" checked={done.includes(topic)} onChange={() => toggle(topic)} className="h-5 w-5 accent-[#0E5A4C]" />
+            <input type="checkbox" checked={done.includes(topic)} onChange={() => toggle(topic)} className="h-5 w-5 accent-[#00A651]" />
             <span className={done.includes(topic) ? "line-through opacity-60" : ""}>
               <span className="mr-2 text-xs font-bold text-electric">STEP {i + 1}</span>{topic}
             </span>
@@ -482,7 +537,7 @@ function CommunityPage({ user }: { user: User | null }) {
       ) : <p className="mt-3 opacity-70"><Link className="text-electric underline" to="/login">Log in</Link> to join the discussion.</p>}
       <div className="mt-6 grid gap-4">
         {rows.map((d) => (
-          <Link key={d.id} to={`/community/${d.id}`} className="card hover:border-pine/60">
+          <Link key={d.id} to={`/community/${d.id}`} className="card hover:border-black/25 dark:hover:border-white/30">
             <span className="chip">{d.category}</span>
             {d.is_sample && <span className="chip ml-2 !bg-amber-100 !text-amber-700">SAMPLE</span>}
             <h3 className="mt-2 font-bold">{d.title}</h3>
@@ -650,7 +705,7 @@ function DashboardPage({ user }: { user: User | null }) {
       <p className="mt-1 opacity-70">{user.headline || "Keep learning, building and connecting."} · Role: {user.role}</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[["My Learning", "/roadmaps"], ["Saved Jobs", "/jobs"], ["Community", "/community"], ["My Projects", "/projects"]]
-          .map(([label, to]) => <Link key={to} to={to} className="card font-bold hover:border-pine/60">{label} →</Link>)}
+          .map(([label, to]) => <Link key={to} to={to} className="card font-bold hover:border-black/25 dark:hover:border-white/30">{label} →</Link>)}
       </div>
       {user.role === "admin" && <Link className="btn mt-6" to="/admin">Open Admin Dashboard</Link>}
       <Section title="Notifications">
