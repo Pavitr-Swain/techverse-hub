@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import {
-  Briefcase, CalendarDays, Code2, GraduationCap, Home, LayoutDashboard,
+  Bell, Bot, Briefcase, CalendarDays, Code2, GraduationCap, Home, LayoutDashboard, Menu,
   MessagesSquare, Moon, Rocket, Search, ShieldCheck, Sparkles, Sun, Wrench,
 } from "lucide-react";
 import { api, apiOrFallback, token } from "./api";
@@ -36,38 +36,34 @@ export default function App() {
   ] as const;
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur dark:border-white/10 dark:bg-navy/90">
+      <header className="sticky top-0 z-40 border-b border-line bg-[#FBF3E2]/90 backdrop-blur dark:border-[#4A3A28] dark:bg-navy/90">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-extrabold text-white dark:bg-white dark:text-black">T<span className="text-[#00C853]">.</span></span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pine font-serif text-lg font-bold text-[#FFFAF0]">T</span>
             <span className="text-[17px] font-bold tracking-tight">TechVerse Hub</span>
           </Link>
           <nav className="ml-4 hidden flex-1 gap-0.5 lg:flex">
             {nav.map(([to, label]) => (
               <NavLink key={to} to={to} className={({ isActive }) =>
-                `rounded-md px-3 py-1.5 text-sm font-medium transition ${isActive ? "bg-cream text-ink dark:bg-white/10 dark:text-white" : "text-black/60 hover:bg-cream hover:text-ink dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"}`}>
+                `rounded-full px-3 py-1.5 text-sm font-medium transition ${isActive ? "bg-pine/10 font-semibold text-pine dark:bg-[#F0855C]/15 dark:text-[#F0855C]" : "text-[#6F5F4C] hover:bg-cream hover:text-ink dark:text-[#C2AE90] dark:hover:bg-white/10 dark:hover:text-[#F3E8D3]"}`}>
                 {label}
               </NavLink>
             ))}
           </nav>
-          <button className="btn-ghost !px-2.5" onClick={() => setDark(!dark)} aria-label="Toggle theme">
-            {dark ? <Sun size={16} /> : <Moon size={16} />}
+          <button className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper transition hover:border-pine hover:text-pine dark:border-[#4A3A28] dark:bg-panel dark:hover:border-[#F0855C] dark:hover:text-[#F0855C]" onClick={() => setDark(!dark)} aria-label="Toggle theme">
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          <Link to="/dashboard" aria-label="Notifications" className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper transition hover:border-pine hover:text-pine dark:border-[#4A3A28] dark:bg-panel dark:hover:border-[#F0855C] dark:hover:text-[#F0855C] sm:flex">
+            <Bell size={18} />
+          </Link>
+          <Link className="btn !px-5 !py-3" to="/dashboard">Dashboard</Link>
           {user ? (
-            <>
-              <Link className="btn-ghost" to="/dashboard"><LayoutDashboard size={15} />{user.name.split(" ")[0]}</Link>
-              <button className="btn-ghost" onClick={() => save(null)}>Logout</button>
-            </>
-          ) : <><Link className="btn-ghost hidden sm:inline-flex" to="/login">Log in</Link><Link className="btn" to="/login">Get started free</Link></>}
+            <button className="btn-ghost hidden md:inline-flex" onClick={() => save(null)}>Logout</button>
+          ) : <Link className="btn-ghost hidden md:inline-flex" to="/login">Log in</Link>}
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-4 pb-2 lg:hidden">
-          {nav.map(([to, label]) => (
-            <NavLink key={to} to={to} className="whitespace-nowrap px-2.5 py-1.5 text-sm font-medium opacity-80 hover:opacity-100">{label}</NavLink>
-          ))}
-        </nav>
       </header>
 
-      <main className="mx-auto max-w-7xl px-5 py-10 md:px-8">
+      <main className="mx-auto max-w-7xl px-5 pb-28 pt-8 md:px-8 lg:pb-10">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/roadmaps" element={<RoadmapsPage />} />
@@ -86,15 +82,15 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="mt-20 border-t border-line bg-cream/60 dark:border-white/10 dark:bg-white/[0.03]">
+      <footer className="mb-16 mt-20 lg:mb-0 border-t border-line bg-cream/60 dark:border-white/10 dark:bg-white/[0.03]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-4 md:px-8">
           <div className="md:col-span-2">
             <p className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-extrabold text-white dark:bg-white dark:text-black">T<span className="text-[#00C853]">.</span></span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pine font-serif text-lg font-bold text-[#FFFAF0]">T</span>
               <span className="text-[17px] font-bold tracking-tight">TechVerse Hub</span>
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-black/60 dark:text-white/60">The career platform for India's tech learners. Roadmaps, AI tools, verified jobs and community — in one place.</p>
-            <p className="mt-4 text-sm font-semibold">{FOUNDER}</p>
+            <p className="hand mt-4 text-2xl text-[#6F5F4C] dark:text-[#C2AE90]">{FOUNDER}</p>
           </div>
           <div className="text-sm">
             <p className="mb-3 font-semibold">Product</p>
@@ -122,6 +118,18 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-[#FFFAF0]/95 backdrop-blur dark:border-[#4A3A28] dark:bg-navy/95 lg:hidden" aria-label="Primary">
+        <div className="grid grid-cols-6">
+          {([["/", "Home", Home], ["/roadmaps", "Roadmaps", GraduationCap], ["/ai-tools", "AI Tools", Bot],
+             ["/jobs", "Jobs", Briefcase], ["/community", "Community", MessagesSquare], ["/projects", "More", Menu]] as const)
+            .map(([to, label, Icon]) => (
+              <NavLink key={label} to={to} end={to === "/"} className={({ isActive }) =>
+                `flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium ${isActive ? "font-bold text-pine dark:text-[#F0855C]" : "text-[#6F5F4C] dark:text-[#C2AE90]"}`}>
+                <Icon size={21} strokeWidth={1.8} />{label}
+              </NavLink>
+            ))}
+        </div>
+      </nav>
     </div>
   );
 }
@@ -149,8 +157,9 @@ function Section({ title, children, sub }: { title: string; children: React.Reac
   return (
     <section className="mt-20">
       <div className="mb-8 max-w-2xl">
-        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
-        {sub && <p className="mt-2 text-black/60 dark:text-white/60">{sub}</p>}
+        <p className="hand text-2xl font-semibold text-pine dark:text-[#F0855C]">inside the Hub</p>
+        <h2 className="mt-1 text-4xl font-semibold md:text-5xl">{title}</h2>
+        {sub && <p className="mt-2 text-[#6F5F4C] dark:text-[#C2AE90]">{sub}</p>}
       </div>
       {children}
     </section>
@@ -166,65 +175,39 @@ function HomePage() {
   }, []);
   return (
     <>
-      <div className="mx-auto max-w-3xl pb-4 pt-10 text-center md:pt-16">
-        <span className="chip !bg-[#E6F6EC] !px-3 !py-1 !text-[12px] !font-semibold !text-pine dark:!bg-[#00C853]/15 dark:!text-[#00C853]">● Now live — free for every learner in India</span>
-        <h1 className="mt-6 text-5xl font-extrabold leading-[1.04] tracking-tight md:text-7xl">
-          Your tech career,<br />on one platform<span className="text-[#00A651]">.</span>
+      <div className="relative overflow-hidden rounded-[28px] border border-line bg-paper/80 px-6 py-10 shadow-panel dark:border-[#4A3A28] dark:bg-panel/80 md:px-12 md:py-14">
+        <p className="hand text-4xl font-semibold md:text-5xl text-pine dark:text-[#F0855C] md:text-4xl">Learn. Build. Connect. Grow.</p>
+        <h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-7xl">
+          Your gateway to the world of{" "}
+          <span className="relative inline-block font-medium italic text-pine dark:text-[#F0855C]">technology.
+            <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 9 C 80 3, 220 3, 297 7" fill="none" stroke="#E9A13B" strokeWidth="5" strokeLinecap="round" opacity="0.65" />
+            </svg>
+          </span>
         </h1>
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-black/60 dark:text-white/60">
-          Structured roadmaps, an honest AI tools directory, verified jobs and a
-          community learning in public. No fake listings. No noise.
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#6F5F4C] dark:text-[#C2AE90]">
+          Learn in-demand skills, explore AI tools, discover career opportunities and
+          build your future with a growing technology community.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link className="btn !px-6 !py-3 !text-[15px]" to="/roadmaps">Start learning — it's free</Link>
-          <Link className="btn-ghost !px-6 !py-3 !text-[15px]" to="/jobs">Browse verified jobs</Link>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link className="btn !px-7 !py-3.5 !text-base" to="/roadmaps">Explore TechVerse <span aria-hidden="true">›</span></Link>
+          <Link className="btn-ghost !px-7 !py-3.5 !text-base" to="/community">Join Community</Link>
         </div>
-        <p className="mt-4 text-sm text-black/45 dark:text-white/45">{FOUNDER}</p>
+        <p className="hand mt-9 text-3xl text-[#6F5F4C] dark:text-[#C2AE90]">{FOUNDER}</p>
       </div>
 
-      <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-line bg-white shadow-panel dark:border-white/10 dark:bg-panel">
-        <div className="flex items-center gap-2 border-b border-line px-4 py-3 dark:border-white/10">
-          <span className="h-3 w-3 rounded-full bg-black/15 dark:bg-white/20" /><span className="h-3 w-3 rounded-full bg-black/15 dark:bg-white/20" /><span className="h-3 w-3 rounded-full bg-[#00C853]" />
-          <span className="ml-3 rounded-md bg-cream px-3 py-1 text-xs text-black/50 dark:bg-white/10 dark:text-white/50">techverse-hub-three.vercel.app/dashboard</span>
+      <div className="relative mx-auto mt-10 max-w-5xl rounded-[24px] border border-line bg-cream/70 px-6 pb-8 pt-10 dark:border-[#4A3A28] dark:bg-panel md:px-10">
+        <span className="absolute -top-3 left-1/2 h-6 w-32 -translate-x-1/2 rounded-sm bg-[#F6D68D]/80" aria-hidden="true" />
+        <p className="hand text-4xl font-semibold md:text-5xl text-pine dark:text-[#F0855C]">inside the Hub ↓</p>
+        <div className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
+          {[["8", "career roadmaps"], ["Verified", "job board only"], ["Free", "to start learning"]].map(([big, small]) => (
+            <div key={small} className="rounded-[18px] border border-line bg-paper p-4 dark:border-[#4A3A28] dark:bg-navy">
+              <p className="font-serif text-2xl font-semibold">{big}</p>
+              <p className="mt-0.5 text-xs text-[#6F5F4C] dark:text-[#C2AE90]">{small}</p>
+            </div>
+          ))}
         </div>
-        <div className="grid gap-0 md:grid-cols-[220px_1fr]">
-          <div className="hidden border-r border-line p-5 dark:border-white/10 md:block">
-            <p className="text-xs font-semibold uppercase tracking-wider text-black/40 dark:text-white/40">My learning</p>
-            <div className="mt-3 grid gap-1 text-sm font-medium">
-              <span className="rounded-md bg-[#E6F6EC] px-3 py-2 text-pine dark:bg-[#00C853]/15 dark:text-[#00C853]">Data Analyst</span>
-              <span className="px-3 py-2 text-black/60 dark:text-white/60">AI Engineer</span>
-              <span className="px-3 py-2 text-black/60 dark:text-white/60">Cloud Engineer</span>
-              <span className="px-3 py-2 text-black/60 dark:text-white/60">Full Stack</span>
-            </div>
-          </div>
-          <div className="p-5 md:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-bold">Data Analyst roadmap</p>
-              <span className="chip !bg-[#E6F6EC] !text-pine dark:!bg-[#00C853]/15 dark:!text-[#00C853]">In progress</span>
-            </div>
-            <div className="mt-4 grid gap-3 text-sm">
-              {[["SQL foundations", 100], ["Python for analysis", 72], ["Power BI dashboards", 35]].map(([label, pct]) => (
-                <div key={label as string}>
-                  <div className="flex justify-between"><span className="font-medium">{label}</span><span className="text-black/45 dark:text-white/45">{pct}%</span></div>
-                  <div className="mt-1.5 h-2 rounded-full bg-black/5 dark:bg-white/10"><div className="h-2 rounded-full bg-[#00A651]" style={{ width: `${pct}%` }} /></div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              {[["8", "career roadmaps"], ["Verified", "job board only"], ["Free", "to start learning"]].map(([big, small]) => (
-                <div key={small} className="rounded-xl border border-line p-4 dark:border-white/10">
-                  <p className="text-xl font-extrabold tracking-tight">{big}</p>
-                  <p className="mt-0.5 text-xs text-black/50 dark:text-white/50">{small}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto mt-14 max-w-5xl">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-black/40 dark:text-white/40">Built for every stage of the journey</p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-[15px] font-bold text-black/35 dark:text-white/35">
+        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm font-semibold text-[#6F5F4C] dark:text-[#C2AE90]">
           <span>Students</span><span>Freshers</span><span>Data Engineers</span><span>AI Builders</span><span>Cloud Engineers</span><span>Career Switchers</span>
         </div>
       </div>
@@ -232,7 +215,7 @@ function HomePage() {
       <Section title="Roadmaps that end in proof" sub="Eight structured paths with projects and interview preparation — track progress topic by topic.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {fallbackRoadmaps.map((r) => (
-            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card transition hover:-translate-y-0.5 hover:border-black/25 dark:hover:border-white/30">
+            <Link key={r.slug} to={`/roadmaps/${r.slug}`} className="card transition hover:border-black/25 dark:hover:border-white/30">
               <GraduationCap className="text-electric" />
               <h3 className="mt-2 font-bold">{r.title}</h3>
               <p className="mt-1 text-sm opacity-70">{r.overview}</p>
@@ -255,11 +238,11 @@ function HomePage() {
         <div className="grid gap-4 md:grid-cols-2">{jobs.slice(0, 4).map((j) => <JobCard key={j.id} job={j} />)}</div>
       </Section>
 
-      <div className="mt-24 rounded-3xl bg-ink px-6 py-16 text-center text-white dark:bg-white dark:text-black">
+      <div className="mt-24 rounded-[28px] bg-ink px-6 py-16 text-center text-[#FFFAF0] dark:bg-panel">
         <h2 className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">Start today. Thank yourself in six months.</h2>
         <p className="mx-auto mt-4 max-w-md text-white/60 dark:text-black/60">Pick a roadmap, build in public, and let the community keep you honest.</p>
-        <Link to="/login" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#00C853] px-6 py-3 text-[15px] font-bold text-black transition hover:bg-[#00A651] hover:text-white">Create your free account</Link>
-        <p className="mt-5 text-sm text-white/50 dark:text-black/50">{FOUNDER}</p>
+        <Link to="/login" className="btn mt-8 !px-7 !py-3.5 !text-base">Create your free account</Link>
+        <p className="hand mt-5 text-3xl text-[#E9A13B]">{FOUNDER}</p>
       </div>
     </>
   );
@@ -270,7 +253,7 @@ function RoadmapsPage() {
   useEffect(() => { apiOrFallback("/roadmaps", fallbackRoadmaps).then(setRows); }, []);
   return (
     <>
-      <h1 className="text-3xl font-semibold">Learning Roadmaps</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Learning Roadmaps</h1>
       <p className="mt-1 opacity-70">Beginner to advanced, with projects and interview preparation.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {rows.map((r) => {
@@ -321,7 +304,7 @@ function RoadmapDetail({ user }: { user: User | null }) {
   const pct = Math.round((done.length / roadmap.topics.length) * 100);
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl font-semibold">{roadmap.title} Roadmap</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">{roadmap.title} Roadmap</h1>
       <p className="mt-2 opacity-75">{roadmap.overview}</p>
       <p className="mt-2 text-sm opacity-60">Estimated duration: {roadmap.duration} · {pct}% complete</p>
       <div className="mt-3 h-3 rounded-full bg-black/5 dark:bg-white/10">
@@ -332,7 +315,7 @@ function RoadmapDetail({ user }: { user: User | null }) {
       <div className="mt-6 grid gap-3">
         {roadmap.topics.map((topic, i) => (
           <label key={topic} className="card flex cursor-pointer items-center gap-3 !p-4">
-            <input type="checkbox" checked={done.includes(topic)} onChange={() => toggle(topic)} className="h-5 w-5 accent-[#00A651]" />
+            <input type="checkbox" checked={done.includes(topic)} onChange={() => toggle(topic)} className="h-5 w-5 accent-[#BC4B26]" />
             <span className={done.includes(topic) ? "line-through opacity-60" : ""}>
               <span className="mr-2 text-xs font-bold text-electric">STEP {i + 1}</span>{topic}
             </span>
@@ -386,7 +369,7 @@ function ToolsPage({ user }: { user: User | null }) {
     (!category || t.category === category));
   return (
     <>
-      <h1 className="text-3xl font-semibold">AI Tools Hub</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">AI Tools Hub</h1>
       <div className="mt-5 flex flex-wrap gap-3">
         <label className="relative min-w-64 flex-1">
           <Search className="absolute left-3 top-2.5 opacity-50" size={16} />
@@ -476,7 +459,7 @@ function JobsPage({ user }: { user: User | null }) {
   };
   return (
     <>
-      <h1 className="text-3xl font-semibold">Job & Internship Board</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Job & Internship Board</h1>
       <p className="mt-1 opacity-70">Verified-only. We never fabricate openings or application links.</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <input className="input min-w-64 flex-1" placeholder="Search title, company or skill…" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -519,7 +502,7 @@ function CommunityPage({ user }: { user: User | null }) {
   };
   return (
     <>
-      <h1 className="text-3xl font-semibold">Community Discussions</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Community Discussions</h1>
       {user ? (
         <form onSubmit={submit} className="card mt-6 grid gap-3">
           <input className="input" name="title" required minLength={5} placeholder="Ask a question or share what you learned" />
@@ -566,7 +549,7 @@ function DiscussionDetail({ user }: { user: User | null }) {
   return (
     <div className="mx-auto max-w-3xl">
       <span className="chip">{row.category}</span>
-      <h1 className="mt-3 text-3xl font-semibold">{row.title}</h1>
+      <h1 className="mt-3 text-4xl font-semibold md:text-5xl">{row.title}</h1>
       <p className="mt-1 text-sm opacity-60">by {row.author_name}</p>
       <p className="mt-4 whitespace-pre-wrap">{row.body}</p>
       {user && <button className="btn-ghost mt-4" onClick={async () => {
@@ -608,7 +591,7 @@ function ProjectsPage({ user }: { user: User | null }) {
   };
   return (
     <>
-      <h1 className="text-3xl font-semibold">Project Showcase</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Project Showcase</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((p) => (
           <div key={p.id} className="card">
@@ -652,7 +635,7 @@ function ResourcesPage({ user }: { user: User | null }) {
   const visible = rows.filter((r) => !q || (r.title + r.type).toLowerCase().includes(q.toLowerCase()));
   return (
     <>
-      <h1 className="text-3xl font-semibold">Learning Resources</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Learning Resources</h1>
       <input className="input mt-5 max-w-xl" placeholder="Search resources…" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((r) => (
@@ -677,7 +660,7 @@ function EventsPage({ user }: { user: User | null }) {
   useEffect(() => { load(); }, []);
   return (
     <>
-      <h1 className="text-3xl font-semibold">Events & Webinars</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Events & Webinars</h1>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {rows.map((ev) => (
           <div key={ev.id} className="card">
@@ -701,7 +684,7 @@ function DashboardPage({ user }: { user: User | null }) {
   if (!user) return <p>Please <Link className="text-electric underline" to="/login">log in</Link> to see your dashboard.</p>;
   return (
     <>
-      <h1 className="text-3xl font-semibold">Welcome back, {user.name.split(" ")[0]} </h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Welcome back, {user.name.split(" ")[0]} </h1>
       <p className="mt-1 opacity-70">{user.headline || "Keep learning, building and connecting."} · Role: {user.role}</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[["My Learning", "/roadmaps"], ["Saved Jobs", "/jobs"], ["Community", "/community"], ["My Projects", "/projects"]]
@@ -729,10 +712,10 @@ function AdminPage({ user }: { user: User | null }) {
   if (!data) return <p>Loading admin dashboard…</p>;
   return (
     <>
-      <h1 className="text-3xl font-semibold">Admin Dashboard</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">Admin Dashboard</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(data.metrics).map(([key, value]) => (
-          <div key={key} className="card"><p className="text-3xl font-semibold">{String(value)}</p>
+          <div key={key} className="card"><p className="text-4xl font-semibold md:text-5xl">{String(value)}</p>
             <p className="mt-1 text-sm capitalize opacity-60">{key.replaceAll("_", " ")}</p></div>
         ))}
       </div>
@@ -800,7 +783,7 @@ function AuthPage({ save }: { save: (u: User | null, t?: string) => void }) {
   };
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-3xl font-semibold">{mode === "register" ? "Join TechVerse Hub" : "Welcome back"}</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">{mode === "register" ? "Join TechVerse Hub" : "Welcome back"}</h1>
       <form onSubmit={submit} className="card mt-6 grid gap-3">
         {mode === "register" && <>
           <input className="input" name="name" required placeholder="Full name" />
@@ -833,7 +816,7 @@ function AboutPage() {
   };
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl font-semibold">About TechVerse Hub</h1>
+      <h1 className="text-4xl font-semibold md:text-5xl">About TechVerse Hub</h1>
       <p className="mt-3 opacity-80">
         TechVerse Hub is an accessible technology ecosystem where students, freshers,
         working professionals and enthusiasts learn skills, discover opportunities,
